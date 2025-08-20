@@ -41,12 +41,13 @@ public class SecurityConfiguration {
 		request.requestMatchers("/swagger-ui/**", "/v**/api-docs/**" ).permitAll()
 		//  /error - public
 			.requestMatchers("/error").permitAll()
-		//  Front end React In Flight requesta - allo
+		//  Front end React In Flight requesta - allow
 		.requestMatchers(HttpMethod.OPTIONS).permitAll()
 		// restaurants - GET - to get all restaurants - no authentication
 				.requestMatchers(HttpMethod.GET, "/ms3/booking/**").permitAll()
 				.requestMatchers(HttpMethod.POST, "/ms3/booking/pay/webhook").permitAll()
-				.requestMatchers(HttpMethod.POST, "/ms3/booking/**").hasRole("RENTER")
+				.requestMatchers(HttpMethod.POST, "/ms3/booking").hasRole("RENTER")
+				.requestMatchers(HttpMethod.GET, "/ms3/booking/owner").hasRole("OWNER")
 		          .anyRequest().authenticated());
 		
 		// 5. set session creation policy - stateless

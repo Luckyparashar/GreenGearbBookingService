@@ -81,7 +81,7 @@ public class PaymentServiceImpl implements PaymentService {
 		            SessionCreateParams params =
 		                    SessionCreateParams.builder()
 		                            .setMode(SessionCreateParams.Mode.PAYMENT)
-		                            .setSuccessUrl("http://localhost:3000/renter")
+		                            .setSuccessUrl("http://localhost:3000/bookings")
 		                            .setCancelUrl("http://localhost:3000/payment/cancel")
 		                            .addLineItem(lineItem)
 		                            
